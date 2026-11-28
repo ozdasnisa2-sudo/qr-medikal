@@ -1,961 +1,199 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07182B">
 <title>QR Medikal</title>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
-
 <style>
-:root{
-  --navy:#07182B;
-  --green:#0B392D;
-  --cream:#F3F0E8;
-  --ice:#E8F3F8;
-  --muted:#9BAFBC;
-  --line:rgba(255,255,255,.12);
-  --danger:#B85C5C;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--navy);
-  color:var(--cream);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{
-  padding:20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-.logo{
-  width:42px;height:42px;
-  border:2px solid #B8D5D0;
-  border-radius:12px;
-  display:grid;place-items:center;
-  color:#B8D5D0;
-  font-size:25px;
-}
-.small{font-size:12px;color:var(--muted)}
-main{
-  width:min(1050px,94%);
-  margin:28px auto;
-}
-.panel{
-  background:#0D2337;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:22px;
-  margin-bottom:18px;
-}
-h1,h2,h3{margin-top:0}
-h1{font-size:26px}
-h2{font-size:20px}
-p{line-height:1.55}
-label{
-  display:block;
-  color:#C8D7DE;
-  font-size:13px;
-  margin:13px 0 7px;
-}
-input,select,textarea{
-  width:100%;
-  padding:13px;
-  border-radius:10px;
-  border:1px solid #345064;
-  background:#07182B;
-  color:white;
-  outline:none;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:#A8C9C0;
-}
-textarea{min-height:75px;resize:vertical}
-button{
-  border:0;
-  border-radius:10px;
-  padding:12px 16px;
-  font-weight:700;
-}
-.primary{background:var(--cream);color:var(--navy)}
-.secondary{
-  background:#183B4D;color:var(--cream);
-  border:1px solid #345064;
-}
-.danger{background:#6D3035;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.login-wrap{
-  width:min(440px,94%);
-  margin:55px auto;
-}
-.login-wrap .panel{padding:28px}
-.login-title{text-align:center;margin-bottom:24px}
-.login-title .logo{margin:0 auto 14px;width:58px;height:58px}
-.notice{
-  background:#173A3A;
-  border:1px solid #37645B;
-  border-radius:10px;
-  padding:12px;
-  color:#D7E9E2;
-  font-size:12px;
-  line-height:1.5;
-  margin:15px 0;
-}
-.tabs{
-  display:flex;gap:8px;flex-wrap:wrap;
-  margin-bottom:18px;
-}
-.tab{
-  background:#102C40;color:#C9D8DE;
-  border:1px solid var(--line);
-}
-.tab.active{background:var(--cream);color:var(--navy)}
-.topline{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-.field-full{grid-column:1/-1}
-.patient{
-  border:1px solid var(--line);
-  background:#102A40;
-  padding:16px;
-  border-radius:13px;
-  margin-bottom:11px;
-}
-.patient h3{margin:0 0 7px}
-.patient-meta{font-size:12px;color:var(--muted)}
-.patient-actions{
-  display:flex;gap:8px;flex-wrap:wrap;margin-top:13px
-}
-.patient-actions button{font-size:12px;padding:10px}
-.detail-row{
-  border-bottom:1px solid var(--line);
-  padding:11px 0;
-}
-.detail-row strong{
-  display:block;font-size:12px;color:#A9C4CB;
-  margin-bottom:5px;
-}
-.detail-row span{white-space:pre-wrap;line-height:1.5}
-#qrOutput{
-  background:white;
-  padding:14px;
-  display:inline-block;
-  border-radius:8px;
-  min-width:180px;
-  min-height:180px;
-}
-#qrOutput img,#qrOutput canvas{
-  display:block;margin:auto;
-}
-.qr-area{text-align:center;padding:15px}
-#reader{
-  width:100%;
-  max-width:500px;
-  margin:15px auto;
-  overflow:hidden;
-  border-radius:12px;
-}
-footer{
-  text-align:center;color:#718997;
-  font-size:11px;padding:25px;
-}
-@media(max-width:650px){
-  .grid{grid-template-columns:1fr}
-  .panel{padding:17px}
-  header{padding:15px}
-}
-@media print{
-  body{background:white;color:#111}
-  body *{visibility:hidden!important}
-  #printArea,#printArea *{visibility:visible!important}
-  #printArea{
-    position:absolute;left:0;top:0;width:100%;
-    color:#111;background:white;padding:25px;
-    text-align:center;
-  }
-  #printArea img,#printArea canvas{margin:15px auto}
-  .no-print{display:none!important}
-}
+:root{--navy:#07182B;--green:#0B392D;--cream:#F3F0E8;--muted:#A9B9C2;--line:#294153;--panel:#102337;--panel2:#142D3E;--red:#9B5151}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--cream);font-family:system-ui,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--line);background:#061525}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:1px}.logo{width:42px;height:42px;border:1px solid #AFC8BD;border-radius:12px;display:grid;place-items:center;color:#AFC8BD;font-size:26px}.sub{font-size:11px;color:var(--muted);letter-spacing:.5px}
+main{width:min(1050px,94%);margin:24px auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+h1{font-size:25px;margin:0 0 8px}h2{font-size:19px;margin:0 0 15px}h3{margin:0 0 7px;font-size:17px}
+button{font:inherit;font-weight:650;border:0;border-radius:10px;padding:11px 15px;cursor:pointer}
+.primary{background:var(--cream);color:var(--navy)}.secondary{background:var(--green);color:var(--cream);border:1px solid #47665E}.danger{background:var(--red);color:white}
+input,select,textarea{width:100%;padding:12px;border:1px solid #405365;border-radius:9px;background:#08192B;color:var(--cream);font:inherit}
+label{display:block;margin:12px 0 6px;color:#D0D9DC;font-size:13px}textarea{min-height:75px;resize:vertical}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.notice{background:#142F2B;border:1px solid #3C6056;border-radius:10px;padding:12px;font-size:12px;line-height:1.5;color:#D8E5DC;margin:15px 0}
+.hidden{display:none!important}.login{max-width:430px;margin:45px auto}.login .panel{padding:25px}.login-head{text-align:center;margin-bottom:20px}.login-head .logo{margin:0 auto 12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#12283A;color:#D8E1E5;border:1px solid var(--line)}.tab.active{background:var(--cream);color:var(--navy)}
+.patient{border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:15px;margin:12px 0}
+.patient-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.info{border:1px solid #2C4558;border-radius:9px;padding:9px;background:#0C2032;overflow-wrap:anywhere}.info strong{display:block;font-size:11px;color:#B5C8CE;margin-bottom:5px}.info span{font-size:13px;line-height:1.45;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{font-size:12px;padding:10px}
+#qrOutput{background:#fff;border-radius:8px;padding:12px;display:inline-block;min-width:220px;min-height:220px}#qrOutput canvas,#qrOutput img{display:block;margin:auto}
+.qr-center{text-align:center;padding:12px}#reader{max-width:520px;margin:15px auto;overflow:hidden;border-radius:10px}
+footer{text-align:center;padding:20px;color:#758A98;font-size:11px}
+@media(max-width:620px){.grid,.patient-info{grid-template-columns:1fr}.panel{padding:15px}.login{margin:25px auto}}
+@media print{body *{visibility:hidden!important}#printArea,#printArea *{visibility:visible!important}#printArea{position:absolute;left:0;top:0;width:100%;background:white;color:#111;text-align:center;padding:24px}#printArea img{width:260px!important;height:260px!important}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="brand">
-    <div class="logo">+</div>
-    <div>
-      QR MEDİKAL
-      <div class="small">AKILLI BİLGİ • GÜVENLİ ERİŞİM</div>
-    </div>
-  </div>
-  <button class="secondary hidden" id="logoutBtn" onclick="logout()">Çıkış</button>
+ <div class="brand"><div class="logo">+</div><div>QR MEDİKAL<div class="sub">AKILLI BİLGİ • GÜVENLİ ERİŞİM</div></div></div>
+ <button id="logout" class="secondary hidden" onclick="logout()">Çıkış</button>
 </header>
 
-<!-- GİRİŞ -->
-<section id="loginView" class="login-wrap">
-  <div class="panel">
-    <div class="login-title">
-      <div class="logo">+</div>
-      <h1>Güvenli giriş yap</h1>
-      <p class="small">QR Medikal demo personel erişimi</p>
-    </div>
-
-    <label>Personel görevi</label>
-    <select id="loginRole">
-      <option value="register">Hasta Kayıt Personeli</option>
-      <option value="scan">QR Okuma Personeli</option>
-    </select>
-
-    <label>Demo T.C. kimlik numarası</label>
-    <input id="loginTc" inputmode="numeric" maxlength="11"
-      placeholder="11 haneli demo numarası">
-
-    <label>Personel giriş kodu</label>
-    <input id="loginCode" type="password" inputmode="numeric"
-      placeholder="Giriş kodu">
-
-    <button class="primary" style="width:100%;margin-top:20px"
-      onclick="login()">Giriş yap →</button>
-
-    <p id="loginError" class="small" style="color:#F1A5A5"></p>
-
-    <div class="notice">
-      Bu uygulama eğitim ve proje sunumu amacıyla hazırlanmış
-      kurgusal bir demo sistemidir. Gerçek hasta verisi içermez
-      ve resmî sağlık sistemlerine bağlı değildir.
-    </div>
-  </div>
+<section id="loginView" class="login">
+ <div class="panel">
+  <div class="login-head"><div class="logo">+</div><h1>Personel Girişi</h1><div class="small">Yetkili demo personel erişimi</div></div>
+  <label>Personel T.C. numarası</label><input id="loginTc" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="Demo T.C. numarası">
+  <label>Giriş kodu</label><input id="loginCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Demo giriş kodu">
+  <button class="primary" style="width:100%;margin-top:18px" onclick="login()">Giriş yap</button>
+  <p id="loginError" class="small" style="color:#E7A6A6"></p>
+  <div class="notice">Bu proje kurgusal verilerle çalışan eğitim demosudur. Resmî sistemlere bağlı değildir; gerçek hastalarda veya gerçek acil müdahalede kullanılmaz.</div>
+ </div>
 </section>
 
-<!-- UYGULAMA -->
-<main id="appView" class="hidden">
+<main id="app" class="hidden">
+ <div class="panel row"><div><div class="sub">GİRİŞ YAPAN PERSONEL</div><h2 id="roleTitle" style="margin:5px 0"></h2></div><div id="count" class="small"></div></div>
 
-  <div class="panel topline">
-    <div>
-      <div class="small">AKTİF PERSONEL ROLÜ</div>
-      <h2 id="roleTitle" style="margin:5px 0">Personel</h2>
-    </div>
-    <div class="small" id="recordCount"></div>
+ <section id="registration" class="hidden">
+  <div class="tabs"><button id="tabList" class="tab active" onclick="showTab('list')">Hasta kayıtları</button><button id="tabForm" class="tab" onclick="showTab('form')">Yeni kayıt</button></div>
+  <div id="listPane" class="panel">
+   <div class="row"><h2>Hasta kayıtları</h2><button class="primary" onclick="newPatient()">+ Yeni kayıt</button></div>
+   <input id="search" placeholder="Ad veya demo T.C. numarası ara" oninput="render()">
+   <div id="patients"></div>
   </div>
+  <div id="formPane" class="panel hidden">
+   <h2 id="formHeading">Hasta kaydı</h2><input id="editId" type="hidden">
+   <div class="grid">
+    <div><label>Ad soyad</label><input id="name"></div>
+    <div><label>Demo T.C. numarası</label><input id="tc" inputmode="numeric" maxlength="11"></div>
+    <div><label>Kan grubu</label><select id="blood"><option value="">Seçiniz</option><option>A Rh pozitif</option><option>A Rh negatif</option><option>B Rh pozitif</option><option>B Rh negatif</option><option>AB Rh pozitif</option><option>AB Rh negatif</option><option>0 Rh pozitif</option><option>0 Rh negatif</option><option>Bilinmiyor</option></select></div>
+    <div><label>Hastalık</label><input id="illness"></div>
+    <div><label>Alerji</label><input id="allergy"></div>
+    <div><label>Sakıncalı ilaç / malzeme</label><textarea id="contra"></textarea></div>
+    <div><label>Düzenli ilaç bilgisi</label><textarea id="medication"></textarea></div>
+    <div class="full"><label>Önemli sağlık bilgisi</label><textarea id="important"></textarea></div>
+    <div><label>Acil aranacak kişi</label><input id="contact"></div>
+    <div><label>Yakınlık</label><input id="relation"></div>
+    <div class="full"><label>Telefon</label><input id="phone"></div>
+   </div>
+   <div class="notice">Kayıtlar yalnızca bu tarayıcıda saklanır. Kurgusal demo kaydı girin.</div>
+   <div class="actions"><button class="primary" onclick="save()">Kaydet</button><button class="secondary" onclick="showTab('list')">İptal</button></div>
+  </div>
+  <div id="qrPane" class="panel hidden qr-center">
+   <h2>İndirilebilir hasta QR kodu</h2><h3 id="qrName"></h3><div id="qrOutput"></div>
+   <p class="small">QR kodun içinde kişisel/sağlık bilgileri değil, rastgele demo kayıt anahtarı bulunur.</p>
+   <div class="actions" style="justify-content:center"><button class="primary" onclick="downloadQr()">PNG olarak indir</button><button class="secondary" onclick="printQr()">Yazdır</button><button class="secondary" onclick="closeQr()">Kayıtlara dön</button></div>
+  </div>
+ </section>
 
-  <!-- KAYIT PERSONELİ -->
-  <section id="registerView" class="hidden">
-
-    <div class="tabs">
-      <button class="tab active" id="listTab" onclick="showRegisterTab('list')">
-        Hasta kayıtları
-      </button>
-      <button class="tab" id="formTab" onclick="showRegisterTab('form')">
-        Yeni hasta kaydı
-      </button>
-    </div>
-
-    <div id="recordsPane" class="panel">
-      <div class="topline">
-        <h2>Hasta kayıtları</h2>
-        <button class="primary" onclick="newPatient()">+ Yeni kayıt</button>
-      </div>
-      <input id="searchInput" placeholder="Hasta adı veya kayıt numarası ara..."
-        oninput="renderPatients()" style="margin:12px 0 18px">
-      <div id="patientList"></div>
-    </div>
-
-    <div id="formPane" class="panel hidden">
-      <h2 id="formTitle">Yeni hasta kaydı</h2>
-      <input type="hidden" id="editId">
-
-      <div class="grid">
-        <div>
-          <label>Ad soyad</label>
-          <input id="pName" placeholder="Ad Soyad">
-        </div>
-        <div>
-          <label>T.C. kimlik numarası</label>
-          <input id="pTc" maxlength="11" inputmode="numeric">
-        </div>
-        <div>
-          <label>Kan grubu</label>
-          <select id="pBlood">
-            <option value="">Seçiniz</option>
-            <option>A Rh pozitif</option>
-            <option>A Rh negatif</option>
-            <option>B Rh pozitif</option>
-            <option>B Rh negatif</option>
-            <option>AB Rh pozitif</option>
-            <option>AB Rh negatif</option>
-            <option>0 Rh pozitif</option>
-            <option>0 Rh negatif</option>
-            <option>Bilinmiyor</option>
-          </select>
-        </div>
-        <div>
-          <label>Hastalık</label>
-          <input id="pIllness">
-        </div>
-        <div>
-          <label>Alerji</label>
-          <input id="pAllergy">
-        </div>
-        <div>
-          <label>Sakıncalı ilaç / malzeme bilgisi</label>
-          <textarea id="pContra"></textarea>
-        </div>
-        <div>
-          <label>Düzenli ilaç bilgisi</label>
-          <textarea id="pMedication"></textarea>
-        </div>
-        <div class="field-full">
-          <label>Önemli sağlık bilgisi</label>
-          <textarea id="pImportant"></textarea>
-        </div>
-        <div>
-          <label>Acil durumda aranacak kişi</label>
-          <input id="pContact">
-        </div>
-        <div>
-          <label>Yakınlık derecesi</label>
-          <input id="pRelation">
-        </div>
-        <div class="field-full">
-          <label>Telefon</label>
-          <input id="pPhone" inputmode="tel">
-        </div>
-      </div>
-
-      <div class="notice">
-        Kayıtlar bu cihazın tarayıcısında saklanır.
-        Uygulama gerçek sağlık hizmeti için kullanılmamalıdır.
-      </div>
-
-      <div class="patient-actions">
-        <button class="primary" onclick="savePatient()">Kaydı kaydet</button>
-        <button class="secondary" onclick="cancelForm()">İptal</button>
-      </div>
-    </div>
-
-    <!-- QR OLUŞTURMA -->
-    <div id="qrPane" class="panel hidden">
-      <div class="topline">
-        <h2>Hasta QR kodu</h2>
-        <button class="secondary" onclick="closeQr()">Kapat</button>
-      </div>
-      <div class="qr-area">
-        <h3 id="qrPatientName"></h3>
-        <div id="qrOutput"></div>
-        <p class="small">QR kod yalnızca rastgele kayıt anahtarı içerir.</p>
-        <div class="patient-actions" style="justify-content:center">
-          <button class="primary" onclick="downloadQr()">QR kodunu indir</button>
-          <button class="secondary" onclick="printQr()">QR kodunu yazdır</button>
-        </div>
-      </div>
-      <div id="printArea" class="hidden"></div>
-    </div>
-  </section>
-
-  <!-- QR OKUMA PERSONELİ -->
-  <section id="scanView" class="hidden">
-    <div class="panel">
-      <h2>QR kod okutma</h2>
-      <p class="small">
-        Demo hasta kaydına ait QR kodu kameraya gösterin.
-      </p>
-      <button class="primary" onclick="startScanner()">Kamerayı başlat</button>
-      <button class="secondary" onclick="stopScanner()">Kamerayı durdur</button>
-      <div id="reader"></div>
-      <p id="scanMessage" class="small"></p>
-    </div>
-
-    <div id="scanResult" class="panel hidden">
-      <h2>Hasta kayıt bilgileri</h2>
-      <div id="scanPatientDetails"></div>
-    </div>
-  </section>
-
+ <section id="scannerSection" class="hidden">
+  <div class="panel"><h2>QR kod okut</h2><p class="small">Demo QR kodunu kamera çerçevesine göster.</p><div class="actions"><button class="primary" onclick="startScan()">Kamerayı aç</button><button class="secondary" onclick="stopScan()">Kamerayı kapat</button></div><div id="reader"></div><p id="scanMsg" class="small"></p></div>
+  <div id="result" class="panel hidden"><h2>Hasta bilgileri</h2><div id="resultInfo"></div></div>
+ </section>
 </main>
-
-<footer>
-  QR MEDİKAL • EĞİTİM VE PROJE DEMOSU
-</footer>
+<footer>QR MEDİKAL • KURGUSAL PROJE DEMOSU</footer>
+<div id="printArea" class="hidden"></div>
 
 <script>
-/* ------------------------------------------------
-   DEMO PERSONEL GİRİŞ BİLGİLERİ
------------------------------------------------- */
-
-const STAFF = {
-  register:{
-    tc:"12345678901",
-    code:"8763",
-    title:"Hasta Kayıt Personeli"
-  },
-  scan:{
-    tc:"12345678912",
-    code:"1032",
-    title:"QR Okuma Personeli"
-  }
+const STAFF={
+ register:{tc:"12345678901",code:"8763",role:"Hasta Kayıt Personeli"},
+ scan:{tc:"12345678912",code:"1032",role:"QR Okuma Personeli"}
 };
-
-let activeRole = null;
-let scanner = null;
-let currentQrPatient = null;
-
-const STORAGE_KEY = "qrmedikal_fictional_patients_v1";
-
-/* ------------------------------------------------
-   BEŞ KURGUSAL DEMO HASTA KAYDI
------------------------------------------------- */
-
-const initialPatients = [
-  {
-    id:"demo-001",
-    token:"qr-demo-001-7f3a9c",
-    name:"ZEYNEP YILMAZ",
-    tc:"00000000001",
-    blood:"A Rh pozitif",
-    illness:"Epilepsi",
-    allergy:"Penisilin alerjisi",
-    contra:"Penisilin grubu antibiyotikler",
-    medication:"Epilepsi tedavisinde reçete edilen ilaç",
-    important:"Nöbet geçirme öyküsü bulunmaktadır. Acil durumda sağlık görevlilerine epilepsi bilgisi aktarılmalıdır.",
-    contact:"Ayşe Yılmaz",
-    relation:"Anne",
-    phone:"05XX XXX XX 01"
-  },
-  {
-    id:"demo-002",
-    token:"qr-demo-002-8b4d2e",
-    name:"ELİF DEMİR",
-    tc:"00000000002",
-    blood:"0 Rh negatif",
-    illness:"Tip 1 Diyabet",
-    allergy:"Lateks alerjisi",
-    contra:"Lateks içeren tıbbi malzemeler",
-    medication:"İnsülin",
-    important:"Kan şekeri takibi gereklidir. Hipoglisemi ve hiperglisemi riski bulunmaktadır.",
-    contact:"Murat Demir",
-    relation:"Baba",
-    phone:"05XX XXX XX 02"
-  },
-  {
-    id:"demo-003",
-    token:"qr-demo-003-9c5e1f",
-    name:"AYŞE KAYA",
-    tc:"00000000003",
-    blood:"B Rh pozitif",
-    illness:"Astım",
-    allergy:"Aspirin alerjisi",
-    contra:"Aspirin ve doktor tarafından sakıncalı bulunan ilaçlar",
-    medication:"Reçeteli astım kontrol ilacı",
-    important:"Solunum güçlüğü yaşama öyküsü bulunmaktadır. Astım bilgisi acil durumda sağlık görevlilerine aktarılmalıdır.",
-    contact:"Fatma Kaya",
-    relation:"Anne",
-    phone:"05XX XXX XX 03"
-  },
-  {
-    id:"demo-004",
-    token:"qr-demo-004-1d6f2a",
-    name:"MEHMET YILDIZ",
-    tc:"00000000004",
-    blood:"AB Rh pozitif",
-    illness:"Hemofili A",
-    allergy:"Fındık alerjisi",
-    contra:"İbuprofen gibi bazı NSAİİ ilaçlar doktor onayı olmadan kullanılmamalıdır.",
-    medication:"Pıhtılaşma faktörü tedavisi",
-    important:"Kan pıhtılaşma bozukluğu bulunmaktadır. Kanama veya yaralanma durumunda sağlık ekibine bu bilgi aktarılmalıdır.",
-    contact:"Ahmet Yıldız",
-    relation:"Baba",
-    phone:"05XX XXX XX 04"
-  },
-  {
-    id:"demo-005",
-    token:"qr-demo-005-2e7a3b",
-    name:"MUSTAFA ÇELİK",
-    tc:"00000000005",
-    blood:"A Rh negatif",
-    illness:"Kronik böbrek hastalığı",
-    allergy:"Sülfonamid grubu ilaç alerjisi/kontrendikasyonu",
-    contra:"Sülfonamid grubu ilaçlar",
-    medication:"Doktor tarafından reçete edilen böbrek tedavisi ilaçları",
-    important:"Kullanılan ilaçlar ve dozlar hekim tarafından değerlendirilmelidir. Böbrek hastalığı bilgisi sağlık görevlilerine aktarılmalıdır.",
-    contact:"Emine Çelik",
-    relation:"Anne",
-    phone:"05XX XXX XX 05"
-  }
+const KEY="qrmedikal_fictional_patients_v1";
+const seed=[
+{id:"demo-001",token:"demo-qr-001-a71f",name:"ZEYNEP YILMAZ",tc:"00000000001",blood:"A Rh pozitif",illness:"Epilepsi",allergy:"Penisilin alerjisi",contra:"Penisilin grubu antibiyotikler",medication:"Epilepsi tedavisinde reçete edilen ilaç",important:"Nöbet geçirme öyküsü bulunmaktadır. Acil durumda sağlık görevlilerine epilepsi bilgisi aktarılmalıdır.",contact:"Ayşe Yılmaz",relation:"Anne",phone:"05XX XXX XX 01"},
+{id:"demo-002",token:"demo-qr-002-b82c",name:"ELİF DEMİR",tc:"00000000002",blood:"0 Rh negatif",illness:"Tip 1 Diyabet",allergy:"Lateks alerjisi",contra:"Lateks içeren tıbbi malzemeler",medication:"İnsülin",important:"Kan şekeri takibi gereklidir. Hipoglisemi ve hiperglisemi riski bulunmaktadır.",contact:"Murat Demir",relation:"Baba",phone:"05XX XXX XX 02"},
+{id:"demo-003",token:"demo-qr-003-c93d",name:"AYŞE KAYA",tc:"00000000003",blood:"B Rh pozitif",illness:"Astım",allergy:"Aspirin alerjisi",contra:"Aspirin ve doktor tarafından sakıncalı bulunan ilaçlar",medication:"Reçeteli astım kontrol ilacı",important:"Solunum güçlüğü yaşama öyküsü bulunmaktadır. Astım bilgisi acil durumda sağlık görevlilerine aktarılmalıdır.",contact:"Fatma Kaya",relation:"Anne",phone:"05XX XXX XX 03"},
+{id:"demo-004",token:"demo-qr-004-d14e",name:"MEHMET YILDIZ",tc:"00000000004",blood:"AB Rh pozitif",illness:"Hemofili A",allergy:"Fındık alerjisi",contra:"İbuprofen gibi bazı NSAİİ ilaçlar doktor onayı olmadan kullanılmamalıdır.",medication:"Pıhtılaşma faktörü tedavisi",important:"Kan pıhtılaşma bozukluğu bulunmaktadır. Kanama veya yaralanma durumunda sağlık ekibine bu bilgi aktarılmalıdır.",contact:"Ahmet Yıldız",relation:"Baba",phone:"05XX XXX XX 04"},
+{id:"demo-005",token:"demo-qr-005-e25f",name:"MUSTAFA ÇELİK",tc:"00000000005",blood:"A Rh negatif",illness:"Kronik böbrek hastalığı",allergy:"Sülfonamid grubu ilaç alerjisi/kontrendikasyonu",contra:"Sülfonamid grubu ilaçlar",medication:"Doktor tarafından reçete edilen böbrek tedavisi ilaçları",important:"Kullanılan ilaçlar ve dozlar hekim tarafından değerlendirilmelidir. Böbrek hastalığı bilgisi sağlık görevlilerine aktarılmalıdır.",contact:"Emine Çelik",relation:"Anne",phone:"05XX XXX XX 05"}
 ];
-
-/* ------------------------------------------------
-   VERİ SAKLAMA
------------------------------------------------- */
-
-function getPatients(){
-  try{
-    const data = localStorage.getItem(STORAGE_KEY);
-    if(data){
-      const parsed = JSON.parse(data);
-      if(Array.isArray(parsed)) return parsed;
-    }
-  }catch(e){}
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(initialPatients));
-  return initialPatients.map(p=>({...p}));
-}
-
-function setPatients(data){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-  updateCount();
-}
-
-function updateCount(){
-  document.getElementById("recordCount").textContent =
-    getPatients().length + " demo kayıt";
-}
-
-/* ------------------------------------------------
-   GİRİŞ VE ÇIKIŞ
------------------------------------------------- */
-
+let role=null, scanner=null, selected=null;
+function patients(){try{let x=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(x))return x}catch(e){}localStorage.setItem(KEY,JSON.stringify(seed));return seed.map(x=>({...x}))}
+function write(x){localStorage.setItem(KEY,JSON.stringify(x));updateCount()}
+function updateCount(){document.getElementById("count").textContent=patients().length+" demo kayıt"}
 function login(){
-  const role = document.getElementById("loginRole").value;
-  const tc = document.getElementById("loginTc").value.trim();
-  const code = document.getElementById("loginCode").value.trim();
-  const staff = STAFF[role];
-
-  if(tc !== staff.tc || code !== staff.code){
-    document.getElementById("loginError").textContent =
-      "Bilgiler hatalı. Demo giriş bilgilerini kontrol edin.";
-    return;
-  }
-
-  activeRole = role;
-  document.getElementById("loginView").classList.add("hidden");
-  document.getElementById("appView").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.remove("hidden");
-  document.getElementById("roleTitle").textContent = staff.title;
-
-  document.getElementById("registerView").classList.toggle("hidden",role!=="register");
-  document.getElementById("scanView").classList.toggle("hidden",role!=="scan");
-
-  if(role==="register"){
-    showRegisterTab("list");
-    renderPatients();
-  }
-
-  updateCount();
+ let tc=document.getElementById("loginTc").value.trim(),code=document.getElementById("loginCode").value.trim();
+ let found=Object.entries(STAFF).find(([k,v])=>v.tc===tc&&v.code===code);
+ if(!found){document.getElementById("loginError").textContent="Giriş bilgileri eşleşmedi.";return}
+ role=found[0];document.getElementById("loginView").classList.add("hidden");document.getElementById("app").classList.remove("hidden");document.getElementById("logout").classList.remove("hidden");
+ document.getElementById("roleTitle").textContent=found[1].role;
+ document.getElementById("registration").classList.toggle("hidden",role!=="register");
+ document.getElementById("scannerSection").classList.toggle("hidden",role!=="scan");
+ if(role==="register"){showTab("list");render()}updateCount()
 }
-
-function logout(){
-  stopScanner();
-  activeRole = null;
-  document.getElementById("appView").classList.add("hidden");
-  document.getElementById("logoutBtn").classList.add("hidden");
-  document.getElementById("loginView").classList.remove("hidden");
-  document.getElementById("loginTc").value="";
-  document.getElementById("loginCode").value="";
-  document.getElementById("loginError").textContent="";
-  document.getElementById("scanResult").classList.add("hidden");
+function logout(){stopScan();role=null;document.getElementById("app").classList.add("hidden");document.getElementById("logout").classList.add("hidden");document.getElementById("loginView").classList.remove("hidden");document.getElementById("loginTc").value="";document.getElementById("loginCode").value=""}
+function showTab(t){document.getElementById("listPane").classList.toggle("hidden",t!=="list");document.getElementById("formPane").classList.toggle("hidden",t!=="form");document.getElementById("qrPane").classList.add("hidden");document.getElementById("tabList").classList.toggle("active",t==="list");document.getElementById("tabForm").classList.toggle("active",t==="form")}
+function newPatient(){clearForm();document.getElementById("formHeading").textContent="Yeni hasta kaydı";showTab("form")}
+function clearForm(){["editId","name","tc","blood","illness","allergy","contra","medication","important","contact","relation","phone"].forEach(id=>document.getElementById(id).value="")}
+function val(id){return document.getElementById(id).value.trim()}
+function save(){
+ if(role!=="register")return;let n=val("name"),t=val("tc"),eid=val("editId");
+ if(!n||!t){alert("Ad soyad ve demo T.C. alanları gerekli.");return}
+ if(!/^\d{11}$/.test(t)){alert("Demo T.C. numarası 11 rakam olmalı.");return}
+ let list=patients();if(list.some(p=>p.tc===t&&p.id!==eid)){alert("Bu demo numarası başka kayıtta var.");return}
+ let old=list.find(p=>p.id===eid);
+ let p={id:eid||"demo-"+Date.now(),token:old?.token||("qr-"+cryptoSafe()),name:n,tc:t,blood:val("blood"),illness:val("illness"),allergy:val("allergy"),contra:val("contra"),medication:val("medication"),important:val("important"),contact:val("contact"),relation:val("relation"),phone:val("phone")};
+ if(old)list[list.findIndex(x=>x.id===eid)]=p;else list.push(p);
+ write(list);clearForm();showTab("list");render();alert("Demo kaydı kaydedildi.")
 }
-
-/* ------------------------------------------------
-   KAYIT EKRANLARI
------------------------------------------------- */
-
-function showRegisterTab(tab){
-  document.getElementById("recordsPane").classList.toggle("hidden",tab!=="list");
-  document.getElementById("formPane").classList.toggle("hidden",tab!=="form");
-  document.getElementById("qrPane").classList.add("hidden");
-  document.getElementById("listTab").classList.toggle("active",tab==="list");
-  document.getElementById("formTab").classList.toggle("active",tab==="form");
+function cryptoSafe(){try{return crypto.randomUUID()}catch(e){return Date.now()+"-"+Math.random().toString(36).slice(2)}}
+function render(){
+ let q=(document.getElementById("search").value||"").toLocaleLowerCase("tr"),wrap=document.getElementById("patients");wrap.innerHTML="";
+ patients().filter(p=>(p.name||"").toLocaleLowerCase("tr").includes(q)||(p.tc||"").includes(q)).forEach(p=>{
+  let card=document.createElement("article");card.className="patient";
+  let h=document.createElement("h3");h.textContent=p.name;
+  let meta=document.createElement("p");meta.className="small";meta.textContent="Demo T.C.: "+p.tc+" • Kan grubu: "+(p.blood||"Belirtilmemiş");
+  let info=document.createElement("div");info.className="patient-info";
+  const fields=[["Hastalık",p.illness],["Alerji",p.allergy],["Sakıncalı ilaç / malzeme",p.contra],["Düzenli ilaç",p.medication],["Önemli sağlık bilgisi",p.important],["Acil aranacak kişi",p.contact],["Yakınlık",p.relation],["Telefon",p.phone]];
+  fields.forEach(([k,v])=>{let box=document.createElement("div");box.className="info";let strong=document.createElement("strong");strong.textContent=k;let span=document.createElement("span");span.textContent=v||"Belirtilmemiş";box.append(strong,span);info.append(box)});
+  let acts=document.createElement("div");acts.className="actions";
+  let edit=document.createElement("button");edit.className="secondary";edit.textContent="Düzenle";edit.onclick=()=>editPatient(p.id);
+  let qr=document.createElement("button");qr.className="primary";qr.textContent="QR oluştur / indir";qr.onclick=()=>makeQr(p.id);
+  let del=document.createElement("button");del.className="danger";del.textContent="Sil";del.onclick=()=>deletePatient(p.id);
+  acts.append(edit,qr,del);card.append(h,meta,info,acts);wrap.append(card)
+ });updateCount()
 }
-
-function newPatient(){
-  clearForm();
-  document.getElementById("formTitle").textContent="Yeni hasta kaydı";
-  showRegisterTab("form");
+function editPatient(id){let p=patients().find(x=>x.id===id);if(!p)return;Object.entries({editId:p.id,name:p.name,tc:p.tc,blood:p.blood,illness:p.illness,allergy:p.allergy,contra:p.contra,medication:p.medication,important:p.important,contact:p.contact,relation:p.relation,phone:p.phone}).forEach(([k,v])=>document.getElementById(k).value=v||"");document.getElementById("formHeading").textContent="Kaydı düzenle";showTab("form")}
+function deletePatient(id){if(confirm("Demo kaydı silinsin mi?")){write(patients().filter(p=>p.id!==id));render()}}
+function makeQr(id){
+ selected=patients().find(p=>p.id===id);if(!selected)return;
+ if(typeof QRCode==="undefined"){alert("QR oluşturucu yüklenemedi. İnternet bağlantısını kontrol et.");return}
+ document.getElementById("listPane").classList.add("hidden");document.getElementById("formPane").classList.add("hidden");document.getElementById("qrPane").classList.remove("hidden");document.getElementById("qrName").textContent=selected.name;
+ let out=document.getElementById("qrOutput");out.innerHTML="";
+ new QRCode(out,{text:selected.token,width:220,height:220,colorDark:"#07182B",colorLight:"#FFFFFF",correctLevel:QRCode.CorrectLevel.H});
 }
-
-function cancelForm(){
-  clearForm();
-  showRegisterTab("list");
+async function qrBlob(){
+ let out=document.getElementById("qrOutput"),canvas=out.querySelector("canvas");
+ if(canvas)return await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+ let img=out.querySelector("img");if(!img)return null;
+ let c=document.createElement("canvas");c.width=img.naturalWidth||220;c.height=img.naturalHeight||220;let ctx=c.getContext("2d");ctx.drawImage(img,0,0);return await new Promise(resolve=>c.toBlob(resolve,"image/png"))
 }
-
-function clearForm(){
-  [
-    "editId","pName","pTc","pBlood","pIllness","pAllergy",
-    "pContra","pMedication","pImportant","pContact",
-    "pRelation","pPhone"
-  ].forEach(id=>document.getElementById(id).value="");
+async function downloadQr(){
+ if(!selected){alert("Önce QR seçin.");return}
+ let blob=await qrBlob();if(!blob){alert("QR görseli hazır değil. Birkaç saniye sonra tekrar deneyin.");return}
+ let url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="QR-Medikal-"+selected.id+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)
 }
-
-function field(id){
-  return document.getElementById(id).value.trim();
+async function printQr(){
+ if(!selected)return;let blob=await qrBlob();if(!blob){alert("QR hazır değil.");return}
+ let url=URL.createObjectURL(blob),area=document.getElementById("printArea");area.innerHTML="";
+ let title=document.createElement("h2");title.textContent="QR MEDİKAL — DEMO";
+ let nm=document.createElement("h3");nm.textContent=selected.name;
+ let img=document.createElement("img");img.src=url;img.style.width="260px";img.style.height="260px";
+ let note=document.createElement("p");note.textContent="Kurgusal eğitim demosu • QR kayıt anahtarı";
+ area.append(title,nm,img,note);area.classList.remove("hidden");
+ img.onload=()=>{window.print();area.classList.add("hidden");URL.revokeObjectURL(url)}
 }
-
-function savePatient(){
-  if(activeRole!=="register") return;
-
-  const name=field("pName");
-  const tc=field("pTc");
-
-  if(!name || !tc){
-    alert("Ad soyad ve T.C. numarası alanlarını doldurun.");
-    return;
-  }
-
-  if(!/^\d{11}$/.test(tc)){
-    alert("Demo T.C. numarası 11 rakamdan oluşmalıdır.");
-    return;
-  }
-
-  const patients=getPatients();
-  const editId=field("editId");
-
-  const duplicate=patients.find(p=>p.tc===tc && p.id!==editId);
-  if(duplicate){
-    alert("Bu demo T.C. numarası başka bir kayıtta kullanılıyor.");
-    return;
-  }
-
-  const old=patients.find(p=>p.id===editId);
-
-  const patient={
-    id:editId || ("demo-"+Date.now()),
-    token:old ? old.token : createToken(),
-    name:name,
-    tc:tc,
-    blood:field("pBlood"),
-    illness:field("pIllness"),
-    allergy:field("pAllergy"),
-    contra:field("pContra"),
-    medication:field("pMedication"),
-    important:field("pImportant"),
-    contact:field("pContact"),
-    relation:field("pRelation"),
-    phone:field("pPhone")
-  };
-
-  if(old){
-    const index=patients.findIndex(p=>p.id===editId);
-    patients[index]=patient;
-  }else{
-    patients.push(patient);
-  }
-
-  setPatients(patients);
-  clearForm();
-  showRegisterTab("list");
-  renderPatients();
-  alert("Demo hasta kaydı kaydedildi.");
+function closeQr(){document.getElementById("qrPane").classList.add("hidden");document.getElementById("listPane").classList.remove("hidden");selected=null}
+async function startScan(){
+ if(role!=="scan")return;
+ if(typeof Html5Qrcode==="undefined"){document.getElementById("scanMsg").textContent="Tarayıcı QR kütüphanesi yüklenemedi.";return}
+ try{if(scanner)await stopScan();scanner=new Html5Qrcode("reader");await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230}},txt=>{displayResult(txt);stopScan()},()=>{});document.getElementById("scanMsg").textContent="Kamera açık — QR kodu çerçeveye getir."}
+ catch(e){document.getElementById("scanMsg").textContent="Kamera izni verin ve uygulamayı HTTPS bağlantısından açın."}
 }
-
-function createToken(){
-  if(window.crypto && crypto.randomUUID){
-    return "qr-"+crypto.randomUUID();
-  }
-  return "qr-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+async function stopScan(){if(scanner){try{if(scanner.isScanning)await scanner.stop();scanner.clear()}catch(e){}scanner=null}}
+function displayResult(token){
+ let p=patients().find(x=>x.token===token),box=document.getElementById("result"),wrap=document.getElementById("resultInfo");box.classList.remove("hidden");wrap.innerHTML="";
+ if(!p){let msg=document.createElement("p");msg.textContent="Bu cihazda bu QR anahtarıyla eşleşen demo kaydı yok.";wrap.append(msg);return}
+ [["Ad soyad",p.name],["Demo T.C.",p.tc],["Kan grubu",p.blood],["Hastalık",p.illness],["Alerji",p.allergy],["Sakıncalı ilaç / malzeme",p.contra],["Düzenli ilaç bilgisi",p.medication],["Önemli sağlık bilgisi",p.important],["Acil aranacak kişi",p.contact],["Yakınlık",p.relation],["Telefon",p.phone]].forEach(([k,v])=>{let d=document.createElement("div");d.className="info";d.style.margin="8px 0";let s=document.createElement("strong");s.textContent=k;let sp=document.createElement("span");sp.textContent=v||"Belirtilmemiş";d.append(s,sp);wrap.append(d)})
 }
-
-/* ------------------------------------------------
-   HASTA LİSTESİ VE DÜZENLEME
------------------------------------------------- */
-
-function renderPatients(){
-  const list=document.getElementById("patientList");
-  const query=(document.getElementById("searchInput").value || "").toLocaleLowerCase("tr");
-  const patients=getPatients().filter(p=>
-    (p.name||"").toLocaleLowerCase("tr").includes(query) ||
-    (p.tc||"").includes(query)
-  );
-
-  list.innerHTML="";
-
-  if(!patients.length){
-    list.innerHTML='<p class="small">Aramanızla eşleşen kayıt bulunamadı.</p>';
-    return;
-  }
-
-  patients.forEach(p=>{
-    const card=document.createElement("div");
-    card.className="patient";
-
-    const title=document.createElement("h3");
-    title.textContent=p.name;
-
-    const meta=document.createElement("div");
-    meta.className="patient-meta";
-    meta.textContent="Kan grubu: "+(p.blood||"Belirtilmemiş")+" • Demo kayıt";
-
-    const actions=document.createElement("div");
-    actions.className="patient-actions";
-
-    const edit=document.createElement("button");
-    edit.className="secondary";
-    edit.textContent="Düzenle";
-    edit.onclick=()=>editPatient(p.id);
-
-    const qr=document.createElement("button");
-    qr.className="primary";
-    qr.textContent="QR oluştur";
-    qr.onclick=()=>openQr(p.id);
-
-    const del=document.createElement("button");
-    del.className="danger";
-    del.textContent="Sil";
-    del.onclick=()=>deletePatient(p.id);
-
-    actions.append(edit,qr,del);
-    card.append(title,meta,actions);
-    list.append(card);
-  });
-}
-
-function editPatient(id){
-  const p=getPatients().find(x=>x.id===id);
-  if(!p) return;
-
-  document.getElementById("editId").value=p.id;
-  document.getElementById("pName").value=p.name||"";
-  document.getElementById("pTc").value=p.tc||"";
-  document.getElementById("pBlood").value=p.blood||"";
-  document.getElementById("pIllness").value=p.illness||"";
-  document.getElementById("pAllergy").value=p.allergy||"";
-  document.getElementById("pContra").value=p.contra||"";
-  document.getElementById("pMedication").value=p.medication||"";
-  document.getElementById("pImportant").value=p.important||"";
-  document.getElementById("pContact").value=p.contact||"";
-  document.getElementById("pRelation").value=p.relation||"";
-  document.getElementById("pPhone").value=p.phone||"";
-
-  document.getElementById("formTitle").textContent="Hasta kaydını düzenle";
-  showRegisterTab("form");
-}
-
-function deletePatient(id){
-  if(!confirm("Bu demo kaydını silmek istiyor musunuz?")) return;
-  setPatients(getPatients().filter(p=>p.id!==id));
-  renderPatients();
-}
-
-/* ------------------------------------------------
-   QR KOD OLUŞTURMA, İNDİRME VE YAZDIRMA
------------------------------------------------- */
-
-function openQr(id){
-  const p=getPatients().find(x=>x.id===id);
-  if(!p) return;
-
-  if(typeof QRCode==="undefined"){
-    alert("QR oluşturma kütüphanesi yüklenemedi. İnternet bağlantısını kontrol edin.");
-    return;
-  }
-
-  currentQrPatient=p;
-  document.getElementById("recordsPane").classList.add("hidden");
-  document.getElementById("formPane").classList.add("hidden");
-  document.getElementById("qrPane").classList.remove("hidden");
-  document.getElementById("qrPatientName").textContent=p.name;
-
-  const output=document.getElementById("qrOutput");
-  output.innerHTML="";
-
-  new QRCode(output,{
-    text:p.token,
-    width:220,
-    height:220,
-    colorDark:"#07182B",
-    colorLight:"#FFFFFF",
-    correctLevel:QRCode.CorrectLevel.H
-  });
-}
-
-function getQrImage(){
-  const output=document.getElementById("qrOutput");
-  const canvas=output.querySelector("canvas");
-  if(canvas) return canvas.toDataURL("image/png");
-
-  const img=output.querySelector("img");
-  if(img) return img.src;
-
-  return null;
-}
-
-function downloadQr(){
-  if(!currentQrPatient) return;
-  const image=getQrImage();
-  if(!image){
-    alert("QR kod henüz hazır değil.");
-    return;
-  }
-
-  const link=document.createElement("a");
-  link.href=image;
-  link.download="QR-Medikal-"+currentQrPatient.id+".png";
-  link.click();
-}
-
-function printQr(){
-  if(!currentQrPatient) return;
-  const image=getQrImage();
-  if(!image){
-    alert("QR kod henüz hazır değil.");
-    return;
-  }
-
-  const area=document.getElementById("printArea");
-  area.innerHTML="";
-
-  const heading=document.createElement("h2");
-  heading.textContent="QR MEDİKAL";
-
-  const name=document.createElement("h3");
-  name.textContent=currentQrPatient.name;
-
-  const img=document.createElement("img");
-  img.src=image;
-  img.style.width="250px";
-  img.style.height="250px";
-
-  const note=document.createElement("p");
-  note.textContent="Kurgusal eğitim demosu • QR kayıt anahtarı";
-
-  area.append(heading,name,img,note);
-
-  window.print();
-}
-
-function closeQr(){
-  document.getElementById("qrPane").classList.add("hidden");
-  document.getElementById("recordsPane").classList.remove("hidden");
-  currentQrPatient=null;
-}
-
-/* ------------------------------------------------
-   QR OKUTMA
------------------------------------------------- */
-
-async function startScanner(){
-  if(activeRole!=="scan") return;
-
-  if(typeof Html5Qrcode==="undefined"){
-    document.getElementById("scanMessage").textContent=
-      "Kamera sistemi yüklenemedi. İnternet bağlantısını kontrol edin.";
-    return;
-  }
-
-  try{
-    if(scanner) await stopScanner();
-
-    scanner=new Html5Qrcode("reader");
-
-    await scanner.start(
-      {facingMode:"environment"},
-      {fps:10,qrbox:{width:230,height:230}},
-      decodedText=>{
-        showScannedPatient(decodedText);
-        stopScanner();
-      },
-      ()=>{}
-    );
-
-    document.getElementById("scanMessage").textContent=
-      "Kamera aktif. QR kodu tarama alanına gösterin.";
-  }catch(error){
-    document.getElementById("scanMessage").textContent=
-      "Kamera açılamadı. Kamera iznini ve güvenli bağlantıyı kontrol edin.";
-  }
-}
-
-async function stopScanner(){
-  if(scanner){
-    try{
-      if(scanner.isScanning) await scanner.stop();
-      scanner.clear();
-    }catch(e){}
-    scanner=null;
-  }
-}
-
-function showScannedPatient(token){
-  if(activeRole!=="scan") return;
-
-  const patient=getPatients().find(p=>p.token===token);
-
-  const result=document.getElementById("scanResult");
-  const details=document.getElementById("scanPatientDetails");
-
-  result.classList.remove("hidden");
-  details.innerHTML="";
-
-  if(!patient){
-    document.getElementById("scanMessage").textContent=
-      "Bu cihazda eşleşen demo hasta kaydı bulunamadı.";
-    const message=document.createElement("p");
-    message.textContent="Kayıt bulunamadı. Bu demo sisteminde kayıtlar cihazın tarayıcısında saklanır.";
-    details.append(message);
-    return;
-  }
-
-  document.getElementById("scanMessage").textContent=
-    "Demo kayıt başarıyla bulundu.";
-
-  const fields=[
-    ["Ad soyad",patient.name],
-    ["T.C. kimlik numarası",patient.tc],
-    ["Kan grubu",patient.blood],
-    ["Hastalık",patient.illness],
-    ["Alerji",patient.allergy],
-    ["Sakıncalı ilaç / malzeme bilgisi",patient.contra],
-    ["Düzenli ilaç bilgisi",patient.medication],
-    ["Önemli sağlık bilgisi",patient.important],
-    ["Acil durumda aranacak kişi",patient.contact],
-    ["Yakınlık derecesi",patient.relation],
-    ["Telefon",patient.phone]
-  ];
-
-  fields.forEach(([label,value])=>{
-    const row=document.createElement("div");
-    row.className="detail-row";
-
-    const strong=document.createElement("strong");
-    strong.textContent=label;
-
-    const span=document.createElement("span");
-    span.textContent=value||"Belirtilmemiş";
-
-    row.append(strong,span);
-    details.append(row);
-  });
-}
-
-/* ------------------------------------------------
-   İLK AÇILIŞ
------------------------------------------------- */
-
-getPatients();
-updateCount();
+patients();updateCount();
 </script>
-
 </body>
 </html>
